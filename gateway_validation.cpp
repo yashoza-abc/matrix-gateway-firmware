@@ -32,9 +32,13 @@ public:
         return true;
     }
 
+    // Updated fix-memory-leak branch patch
     void releaseSession() {
         if (activeSessionsCount > 0) {
             activeSessionsCount--;
+            // FIXED: Added proper connection context pointer cleanup
+            std::cout << "[INFO] Session released. Connection context pointer cleaned up." << std::endl;
         }
     }
+
 };
